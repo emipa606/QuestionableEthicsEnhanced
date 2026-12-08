@@ -11,33 +11,35 @@ public static class FacialAnimationCompatibility
     {
         if (pawn.TryGetComp<HeadControllerComp>() is { } headControllerComp)
         {
-            genomeSequence.headType = ((Def)CompatibilityTracker.HeadTypeField.GetValue(headControllerComp)).defName;
+            genomeSequence.headType = ((Def)CompatibilityTracker.HeadTypeField.GetValue(headControllerComp))?.defName;
         }
 
         if (pawn.TryGetComp<EyeballControllerComp>() is { } eyeballControllerComp)
         {
-            genomeSequence.eyeColor = (Color)CompatibilityTracker.EyeColorField.GetValue(eyeballControllerComp);
-            genomeSequence.eyeType = ((Def)CompatibilityTracker.EyeTypeField.GetValue(eyeballControllerComp)).defName;
+            genomeSequence.eyeColor =
+                (Color)(CompatibilityTracker.EyeColorField.GetValue(eyeballControllerComp) ?? Color.black);
+            genomeSequence.eyeType = ((Def)CompatibilityTracker.EyeTypeField.GetValue(eyeballControllerComp))?.defName;
         }
 
         if (pawn.TryGetComp<LidControllerComp>() is { } lidControllerComp)
         {
-            genomeSequence.lidType = ((Def)CompatibilityTracker.LidTypeField.GetValue(lidControllerComp)).defName;
+            genomeSequence.lidType = ((Def)CompatibilityTracker.LidTypeField.GetValue(lidControllerComp))?.defName;
         }
 
         if (pawn.TryGetComp<BrowControllerComp>() is { } browControllerComp)
         {
-            genomeSequence.browType = ((Def)CompatibilityTracker.BrowTypeField.GetValue(browControllerComp)).defName;
+            genomeSequence.browType = ((Def)CompatibilityTracker.BrowTypeField.GetValue(browControllerComp))?.defName;
         }
 
         if (pawn.TryGetComp<MouthControllerComp>() is { } mouthControllerComp)
         {
-            genomeSequence.mouthType = ((Def)CompatibilityTracker.MouthTypeField.GetValue(mouthControllerComp)).defName;
+            genomeSequence.mouthType =
+                ((Def)CompatibilityTracker.MouthTypeField.GetValue(mouthControllerComp))?.defName;
         }
 
         if (pawn.TryGetComp<SkinControllerComp>() is { } skinControllerComp)
         {
-            genomeSequence.skinType = ((Def)CompatibilityTracker.SkinTypeField.GetValue(skinControllerComp)).defName;
+            genomeSequence.skinType = ((Def)CompatibilityTracker.SkinTypeField.GetValue(skinControllerComp))?.defName;
         }
     }
 

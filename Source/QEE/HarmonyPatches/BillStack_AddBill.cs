@@ -4,7 +4,7 @@ using RimWorld;
 namespace QEthics;
 
 [HarmonyPatch(typeof(BillStack), nameof(BillStack.AddBill))]
-public class BillStack_AddBill
+public static class BillStack_AddBill
 {
     private static void Postfix(BillStack __instance, Bill bill)
     {

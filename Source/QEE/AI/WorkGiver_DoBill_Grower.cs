@@ -77,7 +77,7 @@ public class WorkGiver_DoBill_Grower : WorkGiver_Scanner
             return false;
         }
 
-        if (!processor.AnyPendingRequests)
+        if (processor is not { AnyPendingRequests: true })
         {
             JobFailReason.Is(NoBillsQueuedTrans);
             return false;
@@ -163,7 +163,8 @@ public class WorkGiver_DoBill_Grower : WorkGiver_Scanner
 
         //get the cached ingredient that's available. This Thing is not always going to be used in the Job, 
         //but we know there's at least one stack of this Thing available on the map
-        grower.billProc.ingredientsAvailableNow.TryGetValue(theBill.GetUniqueLoadID(), out var cachedThing);
+        Thing cachedThing = null;
+        grower?.billProc.ingredientsAvailableNow.TryGetValue(theBill.GetUniqueLoadID(), out cachedThing);
         if (cachedThing == null)
         {
             QEEMod.TryLog($"Attempt to retrieve cached ingredients failed for {theBill.GetUniqueLoadID()}");
@@ -175,14 +176,14 @@ public class WorkGiver_DoBill_Grower : WorkGiver_Scanner
         var thingToFill = IngredientUtility.ThingPawnShouldRetrieveForBill(theBill, p, ref countForVat);
         if (thingToFill == null)
         {
-            grower.billProc.anyBillIngredientsAvailable = false;
+            grower?.billProc.anyBillIngredientsAvailable = false;
             QEEMod.TryLog($"ThingPawnShouldRetrieveForBill() is null for {theBill.GetUniqueLoadID()}");
 
             return returnJobOnFailure;
         }
 
         //all checks have passed! Return the Job and notify the grower that it's time to start Filling
-        grower.Notify_FillingStarted(theBill);
+        grower?.Notify_FillingStarted(theBill);
 
         var returnJob = new Job(QEJobDefOf.QE_LoadGrowerJob, t, thingToFill)
         {
@@ -190,7 +191,7 @@ public class WorkGiver_DoBill_Grower : WorkGiver_Scanner
             bill = theBill
         };
         return returnJob;
-    } //end JobOnThing()
+    }
 
     /// <summary>
     ///     Checks if a pawn can be assigned to a bill based on factors including PawnRestrictions, workSkills, etc.

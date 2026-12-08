@@ -10,7 +10,7 @@ namespace QEthics;
 ///     if no BillGivers are of this class.
 /// </summary>
 [HarmonyPatch(typeof(BillUtility), nameof(BillUtility.GetWorkgiver))]
-public class BillUtility_GetWorkgiver
+public static class BillUtility_GetWorkgiver
 {
     private static bool Prefix(ref WorkGiverDef __result, IBillGiver billGiver) //pass the __result by ref to alter it.
     {

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Questionable Ethics Enhanced (Continued) analysis</title>
+</head>
+<body>
+<h1>Questionable Ethics Enhanced (Continued) analysis</h1>
+<h2 id="recommendations">Recommendations</h2>
+<h3 id="highest-priority">Highest Priority</h3>
+<h4 id="issue-5-questionableethicsenhanced-fix-alerts-generating-a-nullpoint-deref">Issue 5: QuestionableEthicsEnhanced - Fix alerts generating a nullpoint deref</h4>
+<p><strong>Priority:</strong> Highest<br />
+<strong>Title:</strong> Fix null reference exception in <code>Alert_GrowerMaintenance</code><br />
+<strong>Implementation Idea:</strong> Add null checks for <code>growersNeedingMaintenance</code> before accessing it.<br />
+<strong>Confidence:</strong> High<br />
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/z9gbdZrE">Trello Card</a></p>
+<pre><code class="language-csharp">public override AlertReport GetReport()
+{
+    if (growersNeedingMaintenance == null)
+    {
+        return AlertReport.Caution;
+    }
+
+    return AlertReport.Caution.WithReason(growersNeedingMaintenance.ToString());
+}
+</code></pre>
+<h3 id="medium-priority">Medium Priority</h3>
+<h4 id="issue-3-questionable-ethics-enhanced-continued">Issue 3: Questionable Ethics Enhanced (Continued)</h4>
+<p><strong>Priority:</strong> Medium<br />
+<strong>Title:</strong> Fix nutrient paste pipe fail loop<br />
+<strong>Implementation Idea:</strong> Reset vat maintenance to 100 when a new recipe attempt is made.<br />
+<strong>Confidence:</strong> Medium<br />
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/MRvOPodZ">Trello Card</a></p>
+<pre><code class="language-csharp">public void AttemptNewRecipe()
+{
+    if (maintenance &lt; 100)
+    {
+        maintenance = 100;
+    }
+
+    // Attempt recipe logic here
+}
+</code></pre>
+<h3 id="lower-priority">Lower Priority</h3>
+<h4 id="issue-4-questionable-ethics-enhanced-continued">Issue 4: Questionable Ethics Enhanced (Continued)</h4>
+<p><strong>Priority:</strong> Lower<br />
+<strong>Title:</strong> Add lethal brain template option<br />
+<strong>Implementation Idea:</strong> Introduce a flag to make brain template usage lethal.<br />
+<strong>Confidence:</strong> Low<br />
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/L877luIQ">Trello Card</a></p>
+<pre><code class="language-csharp">public class JobDriver_UseBrainTemplate : JobDriver
+{
+    private bool isLethal = true;
+
+    public override void MakeNewToils()
+    {
+        Toil toil = Toils_Goto.Goto(TargetIndex.A, PathEndMode.Touch);
+        toil.AddFinishAction(() =&gt;
+        {
+            if (isLethal)
+            {
+                pawn.Kill(null);
+            }
+        });
+    }
+}
+</code></pre>
+<h2 id="deferred-work">Deferred Work</h2>
+<h4 id="issue-2-questionable-ethics-enhanced-continued">Issue 2: Questionable Ethics Enhanced (Continued)</h4>
+<p><strong>Title:</strong> Investigate interaction with Anomaly DLC colonist<br />
+<strong>Implementation Idea:</strong> Further investigation required to identify and resolve the issue with the mysterious colonist.<br />
+<strong>Confidence:</strong> Low<br />
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/JQ8aiGsF">Trello Card</a></p>
+<h4 id="issue-1-questionable-ethics-enhanced-continued">Issue 1: Questionable Ethics Enhanced (Continued)</h4>
+<p><strong>Title:</strong> Add slider to adjust cloning conversion rate<br />
+<strong>Implementation Idea:</strong> Add a mod option slider for adjusting the cloning conversion rate.<br />
+<strong>Confidence:</strong> Low<br />
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/U1vgTQWg">Trello Card</a></p>
+<h2 id="semantic-summary-suggestions-no-trello-cards">Semantic-summary suggestions (no Trello cards)</h2>
+<p>None</p>
+
+</body>
+</html>

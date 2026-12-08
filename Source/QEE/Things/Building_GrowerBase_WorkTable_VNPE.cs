@@ -18,7 +18,7 @@ public static class Building_GrowerBase_WorkTable_VNPE
         }
 
         var activeBills = grower.BillStack.Bills?.Where(bill => bill.ShouldDoNow());
-        if (!activeBills.Any())
+        if (activeBills != null && !activeBills.Any())
         {
             return;
         }
@@ -31,14 +31,20 @@ public static class Building_GrowerBase_WorkTable_VNPE
         }
 
         var stored = net.Stored;
+        if (activeBills == null)
+        {
+            return;
+        }
+
         var bill = activeBills.First();
         var recipe = bill.recipe;
 
         var setActive = false;
+        var conversionAmount = Math.Max(1, QEESettings.instance.vnpeConversionAmount);
 
         while (stored > 0 && anyIngredientsNeeded(grower, recipe))
         {
-            var amountToAdd = 33;
+            var amountToAdd = conversionAmount;
 
             foreach (var ingredient in recipe.ingredients)
             {
@@ -65,7 +71,7 @@ public static class Building_GrowerBase_WorkTable_VNPE
                 setActive = true;
             }
 
-            if (amountToAdd == 33)
+            if (amountToAdd == conversionAmount)
             {
                 break;
             }
@@ -86,10 +92,13 @@ public static class Building_GrowerBase_WorkTable_VNPE
 
         grower.billProc.UpdateAvailIngredientsCache();
         grower.billProc.UpdateDesiredRequests();
-        if (!anyIngredientsNeeded(grower, recipe, true))
+        if (anyIngredientsNeeded(grower, recipe, true))
         {
-            grower.status = CrafterStatus.Crafting;
+            return;
         }
+
+        grower.status = CrafterStatus.Crafting;
+        grower.Notify_CraftingStarted();
     }
 
     private static bool anyIngredientsNeeded(Building_GrowerBase_WorkTable grower, RecipeDef recipe, bool any = false)

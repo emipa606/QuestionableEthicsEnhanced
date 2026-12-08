@@ -24,10 +24,7 @@ public class QEE_HediffComp_CyberSuppressed : HediffComp
         {
             var sup = Pawn.needs.TryGetNeed<Need_Suppression>();
             //Sets the pawn suppression to max, a rather inelegant, but simple and workable solition to maxing suppression for the pawn. (null check suggested by bratwurstinator to allow mod to not need patch to run with ideology)
-            if (sup != null)
-            {
-                sup.CurLevelPercentage = sup.MaxLevel;
-            }
+            sup?.CurLevelPercentage = sup.MaxLevel;
             //if pawn enters an aggressive mental state, anesthese them. Should work with all mental breaks tagged as aggressive.
         }
         else

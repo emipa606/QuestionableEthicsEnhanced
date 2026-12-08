@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <!-- Grower Building -->
   <QE_GrowerCraftingProgress>状態</QE_GrowerCraftingProgress>
@@ -143,4 +143,9 @@
   <QE_BrainScanDescription_Expertises>蓄積された専門知識</QE_BrainScanDescription_Expertises>
   <QE_VatGrowerDebugFill>DEBUG：液体を満たす</QE_VatGrowerDebugFill>
   <!-- version 1.5.8 Patch -->
+  <QE_VNPEConversionAmount>パイプネットワークによる栄養素の変換</QE_VNPEConversionAmount>
+  <QE_VNPEConversionAmountTooltip>パイプネットワークからの栄養ペースト1ユニットが、タンクに供給する養液またはプロテインマッシュの単位数。値が小さいほど、パイプ接続されたタンクはより多くのペーストを消費します。デフォルト：33</QE_VNPEConversionAmountTooltip>
+  <QE_LethalBrainScanning>致死的な脳スキャン（片方向の意識転送）</QE_LethalBrainScanning>
+  <QE_LethalBrainScanningTooltip>有効にすると、脳スキャン処理によってスキャンされたポーンの脳が破壊され、ポーンは死亡します。また、脳テンプレートは1回限りの使用となり、ポーンに適用されると消費されます。デフォルト：無効</QE_LethalBrainScanningTooltip>
+  <QE_BrainScanLethalMessage>脳スキャン処理により、{PAWN_labelShort}の脳が破壊されました。</QE_BrainScanLethalMessage>
 </LanguageData>

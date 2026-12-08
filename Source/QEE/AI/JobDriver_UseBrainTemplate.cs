@@ -107,10 +107,28 @@ public class JobDriver_UseBrainTemplate : JobDriver
                         return;
                     }
 
+                    var wasTemplated = Patient.health.hediffSet.HasHediff(QEHediffDefOf.QE_BrainTemplated);
                     BrainManipUtility.ApplyBrainScanTemplateOnPawn(Patient, BrainTemplate);
 
                     //Give headache
                     Patient.health.AddHediff(QEHediffDefOf.QE_Headache, Patient.health.hediffSet.GetBrain());
+
+                    if (!QEESettings.instance.lethalBrainScanning || wasTemplated ||
+                        !Patient.health.hediffSet.HasHediff(QEHediffDefOf.QE_BrainTemplated))
+                    {
+                        return;
+                    }
+
+                    // One-way transfer: the used template is consumed
+                    var usedTemplate = BrainTemplate.stackCount > 1
+                        ? BrainTemplate.SplitOff(1)
+                        : BrainTemplate;
+                    if (!usedTemplate.Destroyed)
+                    {
+                        usedTemplate.Destroy();
+                    }
+
+                    EndJobWith(JobCondition.Succeeded);
                 }
             }.WithProgressBar(TargetIndex.A, () => (WorkRequired - ticksWork) / WorkRequired)
             .WithEffect(EffecterDefOf.Research, TargetIndex.A);

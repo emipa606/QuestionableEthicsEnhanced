@@ -95,10 +95,15 @@
   <QE_DebugLoggingTooltip>Enable debug logging for the mod. Helpful if you're running into unepected behavior with the mod. Default: Disabled</QE_DebugLoggingTooltip>
   <QE_MaintenanceWorkThreshold>Give vat maintenance job</QE_MaintenanceWorkThreshold>
   <QE_MaintenanceWorkThresholdTooltip>Give a pawn the 'Maintain Vat' job at this percentage of maintenance remaining. Default: 40%</QE_MaintenanceWorkThresholdTooltip>
+  <QE_VNPEConversionAmount>Pipe network nutrient conversion</QE_VNPEConversionAmount>
+  <QE_VNPEConversionAmountTooltip>How many units of nutrient solution or protein mash one unit of nutrient paste from the pipe network provides to vats. Lower values make piped vats consume more paste. Default: 33</QE_VNPEConversionAmountTooltip>
   <QE_GiveCloneNegativeThought>Give new clones 'vatgrown clone' negative thought</QE_GiveCloneNegativeThought>
   <QE_GiveCloneNegativeThoughtTooltip>When a humanlike clone is grown, give it a temporary negative thought to indicate confusion about the new environment. Default: Enabled</QE_GiveCloneNegativeThoughtTooltip>
   <QE_NeuralDisrupt>Enables Neural Disruption on pawns who rebel while nerve stapled.</QE_NeuralDisrupt>
   <QE_NeuralDisruptTooltip>Whether or not to allow nerve stapling to end violent mental breaks</QE_NeuralDisruptTooltip>
+  <QE_LethalBrainScanning>Lethal brain scanning (one-way consciousness transfer)</QE_LethalBrainScanning>
+  <QE_LethalBrainScanningTooltip>When enabled, the brain scanning process destroys the scanned pawn's brain, killing them. Brain templates also become single-use and are consumed when applied to a pawn. Default: Disabled</QE_LethalBrainScanningTooltip>
+  <QE_BrainScanLethalMessage>The brain scanning process destroyed {PAWN_labelShort}'s brain.</QE_BrainScanLethalMessage>
   <QE_OldCloningRender>Use legacy rendering process</QE_OldCloningRender>
   <QE_OldCloningRenderTooltip>This is a deprecated mode of rendering left only as possible compatiblity.</QE_OldCloningRenderTooltip>
   <QE_DoIdeologyFeatures>Enable Ideology Features (RESTART NEEDED)</QE_DoIdeologyFeatures>

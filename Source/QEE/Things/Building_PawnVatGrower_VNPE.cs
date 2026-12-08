@@ -29,10 +29,11 @@ public static class Building_PawnVatGrower_VNPE
         }
 
         var stored = net.Stored;
+        var conversionAmount = Math.Max(1, QEESettings.instance.vnpeConversionAmount);
 
         while (stored > 0 && grower.orderProcessor.PendingRequests.Any())
         {
-            var amountToAdd = 33;
+            var amountToAdd = conversionAmount;
 
             foreach (var request in grower.orderProcessor.GetDesiredRequests())
             {
@@ -70,7 +71,7 @@ public static class Building_PawnVatGrower_VNPE
                 grower.orderProcessor.Notify_ContentsChanged();
             }
 
-            if (amountToAdd == 33)
+            if (amountToAdd == conversionAmount)
             {
                 break;
             }

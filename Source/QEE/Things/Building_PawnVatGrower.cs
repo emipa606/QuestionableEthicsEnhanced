@@ -26,10 +26,10 @@ public class Building_PawnVatGrower : Building_GrowerBase, IMaintainableGrower
 
     private Pawn pawnBeingGrown;
     private PawnKindDef pawnKindToGrow;
+    private bool pawnRenderFailed;
     private Material renderMaterial;
 
     private RenderTexture renderTexture;
-    private bool pawnRenderFailed;
 
     /// <summary>
     ///     From 0.0 to 1.0. If the maintenance is below 50% there is a chance for failure.
@@ -500,12 +500,12 @@ public class Building_PawnVatGrower : Building_GrowerBase, IMaintainableGrower
                         pawnBeingGrown,
                         new Vector2(portraitSize, portraitSize),
                         Rotation.Opposite,
-                        cameraOffset: default,
-                        cameraZoom: 1.15f,
-                        supersample: true,
-                        compensateForUIScale: false,
-                        renderHeadgear: false,
-                        renderClothes: false,
+                        default,
+                        1.15f,
+                        true,
+                        false,
+                        false,
+                        false,
                         healthStateOverride: PawnHealthState.Mobile);
 
                     if (renderTexture != portraitTexture || renderMaterial == null)
@@ -533,7 +533,8 @@ public class Building_PawnVatGrower : Building_GrowerBase, IMaintainableGrower
             catch (Exception ex)
             {
                 pawnRenderFailed = true;
-                Log.Error($"[QEE] Pawn vat render failed for {pawnBeingGrown?.LabelShort ?? "unknown"}. Rendering vat shell only. Exception: {ex}");
+                Log.Error(
+                    $"[QEE] Pawn vat render failed for {pawnBeingGrown?.LabelShort ?? "unknown"}. Rendering vat shell only. Exception: {ex}");
             }
         }
 

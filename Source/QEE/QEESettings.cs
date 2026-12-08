@@ -12,6 +12,7 @@ public class QEESettings : ModSettings
     public bool doIdeologyFeatures = true;
     public bool giveCloneNegativeThought = true;
     public int ingredientCheckIntervalSeconds = 3;
+    public bool lethalBrainScanning;
     public float maintRateFloat = 1.0f;
     public float maintWorkThresholdFloat = 0.40f;
     public int maxCloningTimeDays = 60;
@@ -20,6 +21,7 @@ public class QEESettings : ModSettings
     public float organGrowthRateFloat = 1.0f;
     public float organTotalResourcesFloat = 1.0f;
     public bool useFillingGraphic = true;
+    public int vnpeConversionAmount = 33;
 
     public QEESettings()
     {
@@ -46,6 +48,8 @@ public class QEESettings : ModSettings
         Scribe_Values.Look(ref doIdeologyFeatures, "doIdeologyFeatures", true);
         Scribe_Values.Look(ref oldCloningRender, "oldCloningRender");
         Scribe_Values.Look(ref neuralDisrupt, "neuralDisrupt", true);
+        Scribe_Values.Look(ref lethalBrainScanning, "lethalBrainScanning");
+        Scribe_Values.Look(ref vnpeConversionAmount, "vnpeConversionAmount", 33);
         base.ExposeData();
     }
 }

@@ -54,13 +54,8 @@ public class Building_VatGrower : Building_GrowerBase, IMaintainableGrower
                 return field;
             }
 
-            field = def.GetModExtension<VatGrowerProperties>();
-
             //Fallback; Is defaults.
-            if (field == null)
-            {
-                field = new VatGrowerProperties();
-            }
+            field = def.GetModExtension<VatGrowerProperties>() ?? new VatGrowerProperties();
 
             return field;
         }

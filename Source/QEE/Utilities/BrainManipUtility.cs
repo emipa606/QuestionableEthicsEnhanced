@@ -17,7 +17,7 @@ public static class BrainManipUtility
     private static bool IsValidBrainScanningTarget(this Pawn pawn)
     {
         var def = pawn.def;
-        return IsValidBrainScanningDef(def) && !pawn.Dead && !pawn.health.hediffSet.hediffs.Any(hediff =>
+        return def.IsValidBrainScanningDef() && !pawn.Dead && !pawn.health.hediffSet.hediffs.Any(hediff =>
             GeneralCompatibility.IsBlockingBrainTemplateCreation(hediff.def));
     }
 
@@ -25,7 +25,7 @@ public static class BrainManipUtility
     {
         var def = targetPawn.def;
 
-        if (!IsValidBrainScanningDef(def))
+        if (!def.IsValidBrainScanningDef())
         {
             if (inOperationTab)
             {
@@ -163,14 +163,20 @@ public static class BrainManipUtility
                 .GetValue(trainingTracker);
 
             //Copy
-            foreach (var item in learned)
+            if (learned != null)
             {
-                brainScan.trainingLearned[item.Key] = item.Value;
+                foreach (var item in learned)
+                {
+                    brainScan.trainingLearned[item.Key] = item.Value;
+                }
             }
 
-            foreach (var item in steps)
+            if (steps != null)
             {
-                brainScan.trainingSteps[item.Key] = item.Value;
+                foreach (var item in steps)
+                {
+                    brainScan.trainingSteps[item.Key] = item.Value;
+                }
             }
         }
 
@@ -222,11 +228,8 @@ public static class BrainManipUtility
 
         //Backgrounds
         var storyTracker = thePawn.story;
-        if (storyTracker != null)
-        {
-            //story.childhood = brainScan.backStoryChild;
-            storyTracker.Adulthood = brainScan.backStoryAdult;
-        }
+        //story.childhood = brainScan.backStoryChild;
+        storyTracker?.Adulthood = brainScan.backStoryAdult;
 
         //Skills
         var skillTracker = thePawn.skills;
@@ -254,12 +257,12 @@ public static class BrainManipUtility
             //Copy
             foreach (var item in brainScan.trainingLearned)
             {
-                learned[item.Key] = item.Value;
+                learned?[item.Key] = item.Value;
             }
 
             foreach (var item in brainScan.trainingSteps)
             {
-                steps[item.Key] = (int)Math.Floor(item.Value * efficency);
+                steps?[item.Key] = (int)Math.Floor(item.Value * efficency);
             }
         }
 
@@ -297,7 +300,7 @@ public static class BrainManipUtility
                     if (psychicPowerDef != null)
                     {
                         //add this to the list
-                        powersInterface.Add(psychicPowerDef);
+                        powersInterface?.Add(psychicPowerDef);
                     }
                     else
                     {
@@ -306,13 +309,16 @@ public static class BrainManipUtility
                     }
                 }
 
-                if (powersInterface.Count <= 0)
+                if (powersInterface is { Count: <= 0 })
                 {
                     continue;
                 }
 
-                QEEMod.TryLog(
-                    $"assigning {powersInterface.Count} psychic powers to {thePawn.LabelCap} from brain template");
+                if (powersInterface != null)
+                {
+                    QEEMod.TryLog(
+                        $"assigning {powersInterface.Count} psychic powers to {thePawn.LabelCap} from brain template");
+                }
 
                 PsychicAwakeningCompat.PowersKnownField.SetValue(addedHediff, powers);
             }

@@ -74,30 +74,4 @@ public class GrowerRecipeDef : RecipeDef
             }
         }
     }
-
-    /*public bool IsIngredient(ThingDef th)
-    {
-        for (int i = 0; i < ingredients.Count; i++)
-        {
-            if (ingredients[i].filter.Allows(th) && (ingredients[i].IsFixedIngredient))
-            {
-                return true;
-            }
-        }
-        return false;
-    }*/
-
-    /*public void FillOrderProcessor(ThingOrderProcessor orderProcessor)
-    {
-        foreach(IngredientCount ingredientCount in ingredients)
-        {
-            ThingFilter filterCopy = new ThingFilter();
-            filterCopy.CopyAllowancesFrom(ingredientCount.filter);
-
-            ThingOrderRequest copy = new ThingOrderRequest(filterCopy);
-            copy.amount = (int)ingredientCount.GetBaseCount();
-
-            orderProcessor.desiredIngredients.Add(copy);
-        }
-    }*/
 }

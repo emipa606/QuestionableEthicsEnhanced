@@ -54,6 +54,14 @@ public class QEEMod : Mod
             ref QEESettings.instance.maintWorkThresholdFloat,
             QEESettings.instance.maintWorkThresholdFloat.ToStringPercent(), 0.00f, 1.0f,
             "QE_MaintenanceWorkThresholdTooltip".Translate());
+        if (HarmonyPatches.VNPELoaded)
+        {
+            listingStandard.SliderLabeled("QE_VNPEConversionAmount".Translate(),
+                ref QEESettings.instance.vnpeConversionAmount,
+                QEESettings.instance.vnpeConversionAmount.ToString(), 1, 100,
+                "QE_VNPEConversionAmountTooltip".Translate());
+        }
+
         listingStandard.CheckboxLabeled("QE_UseFillingGraphic".Translate(),
             ref QEESettings.instance.useFillingGraphic, "QE_UseFillingGraphicTooltip".Translate());
         listingStandard.CheckboxLabeled("QE_GiveCloneNegativeThought".Translate(),
@@ -61,6 +69,9 @@ public class QEEMod : Mod
         listingStandard.CheckboxLabeled("QE_BrainTemplatingRequiresClone".Translate(),
             ref QEESettings.instance.brainTemplatingRequiresClone,
             "QE_BrainTemplatingRequiresCloneTooltip".Translate());
+        listingStandard.CheckboxLabeled("QE_LethalBrainScanning".Translate(),
+            ref QEESettings.instance.lethalBrainScanning,
+            "QE_LethalBrainScanningTooltip".Translate());
         listingStandard.CheckboxLabeled("QE_NeuralDisrupt".Translate(),
             ref QEESettings.instance.neuralDisrupt,
             "QE_NeuralDisruptTooltip".Translate());

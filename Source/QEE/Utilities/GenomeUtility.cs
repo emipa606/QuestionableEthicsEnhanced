@@ -239,7 +239,7 @@ public static class GenomeUtility
                 continue;
             }
 
-            QEEMod.TryLog($"removing pregenerated hediff {hediff?.Label} at {hediff?.Part?.Label}");
+            QEEMod.TryLog($"removing pregenerated hediff {hediff.Label} at {hediff.Part?.Label}");
             pawn?.health.RemoveHediff(hediff);
         }
 
@@ -472,14 +472,14 @@ public static class GenomeUtility
 
     public static bool IsValidGenomeSequencingTarget(this Pawn pawn)
     {
-        return IsValidGenomeSequencingTargetDef(pawn.def) && !pawn.health.hediffSet.hediffs.Any(hediff =>
+        return pawn.def.IsValidGenomeSequencingTargetDef() && !pawn.health.hediffSet.hediffs.Any(hediff =>
             GeneralCompatibility.IsBlockingGenomeTemplateCreation(hediff.def));
     }
 
     public static bool IsValidGenomeSequencingTarget(Pawn pawn, ref string failReason)
     {
         // Currently only used in Operation tab. Short reason is sufficient.
-        if (!IsValidGenomeSequencingTargetDef(pawn.def))
+        if (!pawn.def.IsValidGenomeSequencingTargetDef())
         {
             failReason = "QE_TemplatingRejectExcludedRaceShort".Translate();
             return false;

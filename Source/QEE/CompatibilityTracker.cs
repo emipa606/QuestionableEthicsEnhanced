@@ -13,20 +13,17 @@ public static class CompatibilityTracker
         {
             var modName = m.Name;
 
-            //Fully incompatible mods
-            if (modName == "Questionable Ethics")
+            switch (modName)
             {
-                Log.Error($"Questionable Ethics Enhanced is incompatible with {modName}");
-                continue;
-            }
-
-            //Partially incompatible mods
-
-            if (modName == "Multiplayer")
-            {
-                Log.Warning(
-                    "Questionable Ethics Enhanced works with the Multiplayer mod, but is incompatible with the Multiplayer game mode.");
-                continue;
+                //Fully incompatible mods
+                case "Questionable Ethics":
+                    Log.Error($"Questionable Ethics Enhanced is incompatible with {modName}");
+                    continue;
+                //Partially incompatible mods
+                case "Multiplayer":
+                    Log.Warning(
+                        "Questionable Ethics Enhanced works with the Multiplayer mod, but is incompatible with the Multiplayer game mode.");
+                    continue;
             }
 
             //Enhanced compatibility mods

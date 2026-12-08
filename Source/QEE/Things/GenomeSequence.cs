@@ -130,24 +130,22 @@ public class GenomeSequence : ThingWithComps
             Scribe_Collections.Look(ref activeRandomlyChosenXenogenes, "activeRandomlyChosenXenogenes", LookMode.Def);
             Scribe_Defs.Look(ref favoriteColor, "favoriteColor");
 
-            // ensure we only load the old 'genes' field, but not dumping it again
-            if (Scribe.mode == LoadSaveMode.LoadingVars)
+            switch (Scribe.mode)
             {
-#pragma warning disable CS0618
-                Scribe_Collections.Look(ref genes, "genes", LookMode.Value);
-#pragma warning restore CS0618
-            }
+                // ensure we only load the old 'genes' field, but not dumping it again
+                case LoadSaveMode.LoadingVars:
+                    Scribe_Collections.Look(ref genes, "genes", LookMode.Value);
+                    break;
+                //Humanoid values that could be null in save file go here
+                case LoadSaveMode.PostLoadInit:
+                    hair ??= HairDefOf.Bald;
 
-            //Humanoid values that could be null in save file go here
-            if (Scribe.mode == LoadSaveMode.PostLoadInit)
-            {
-                hair ??= HairDefOf.Bald;
+                    beard ??= BeardDefOf.NoBeard;
 
-                beard ??= BeardDefOf.NoBeard;
+                    faceTattoo ??= TattooDefOf.NoTattoo_Face;
 
-                faceTattoo ??= TattooDefOf.NoTattoo_Face;
-
-                bodyTattoo ??= TattooDefOf.NoTattoo_Body;
+                    bodyTattoo ??= TattooDefOf.NoTattoo_Body;
+                    break;
             }
         }
 
