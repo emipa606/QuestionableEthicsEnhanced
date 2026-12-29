@@ -25,25 +25,25 @@
     <li>desc_sentence->A [PersonJob] watches on with a look of lust.</li>
   -->
   <QE_Vatgrown.rulePack.rulesStrings>
-    <li>tale_noun-&gt;[PAWN_nameDef] naissant dans une cuve de clonage</li>
-    <li>image-&gt;[PAWN_nameFull] qui sort de la cuve de clonage [circumstance_group]</li>
-    <li>image-&gt;[PAWN_nameFull] qui naît artificiellement dans une cuve de clonage [circumstance_group]</li>
-    <li>circumstance_phrase-&gt;le regard vide</li>
-    <li>circumstance_phrase-&gt;l'air émerveillé</li>
-    <li>circumstance_phrase-&gt;le regard plein d'assurance</li>
-    <li>circumstance_phrase-&gt;entièrement nu{PAWN_gender ? : e}</li>
-    <li>circumstance_phrase-&gt;couvert{PAWN_gender ? : e} de substance nutritive gluante</li>
-    <li>circumstance_phrase-&gt;se touchant timidement le visage</li>
-    <li>desc_sentence-&gt;[PAWN_pronoun] semble ne rien percevoir de ce qui l'entoure.</li>
-    <li>desc_sentence-&gt;Son nouvel environnement plonge [PAWN_nameDef] dans une confusion totale.</li>
-    <li>desc_sentence-&gt;[PAWN_pronoun] veut retourner à l'abri dans la cuve de clonage.</li>
-    <li>desc_sentence-&gt;[PAWN_pronoun] n'a aucune idée de ce qui se passe.</li>
-    <li>desc_sentence-&gt;[PAWN_pronoun] fait quelques tentatives confuses pour parler.</li>
-    <li>desc_sentence-&gt;[PAWN_pronoun] fond en larmes en voyant un animal ([Animal]) pour la première fois.</li>
-    <li>desc_sentence-&gt;Un animal ([Animal]) observe la scène avec curiosité.</li>
-    <li>desc_sentence-&gt;Un animal ([Animal]) observe la scène avec dégoût.</li>
-    <li>desc_sentence-&gt;Un témoin ([PersonJob]) contemple la scène, ébahi.</li>
-    <li>desc_sentence-&gt;Un témoin ([PersonJob]) contemple la scène, l'air effrayé.</li>
-    <li>desc_sentence-&gt;Un témoin ([PersonJob]) contemple la scène, l'air avide.</li>
+    <li>tale_noun->[PAWN_nameDef] naissant dans une cuve de clonage</li>
+    <li>image->[PAWN_nameFull] qui sort de la cuve de clonage [circumstance_group]</li>
+    <li>image->[PAWN_nameFull] qui naît artificiellement dans une cuve de clonage [circumstance_group]</li>
+    <li>circumstance_phrase->le regard vide</li>
+    <li>circumstance_phrase->l'air émerveillé</li>
+    <li>circumstance_phrase->le regard plein d'assurance</li>
+    <li>circumstance_phrase->entièrement nu{PAWN_gender ? : e}</li>
+    <li>circumstance_phrase->couvert{PAWN_gender ? : e} de substance nutritive gluante</li>
+    <li>circumstance_phrase->se touchant timidement le visage</li>
+    <li>desc_sentence->[PAWN_pronoun] semble ne rien percevoir de ce qui l'entoure.</li>
+    <li>desc_sentence->Son nouvel environnement plonge [PAWN_nameDef] dans une confusion totale.</li>
+    <li>desc_sentence->[PAWN_pronoun] veut retourner à l'abri dans la cuve de clonage.</li>
+    <li>desc_sentence->[PAWN_pronoun] n'a aucune idée de ce qui se passe.</li>
+    <li>desc_sentence->[PAWN_pronoun] fait quelques tentatives confuses pour parler.</li>
+    <li>desc_sentence->[PAWN_pronoun] fond en larmes en voyant un animal ([Animal]) pour la première fois.</li>
+    <li>desc_sentence->Un animal ([Animal]) observe la scène avec curiosité.</li>
+    <li>desc_sentence->Un animal ([Animal]) observe la scène avec dégoût.</li>
+    <li>desc_sentence->Un témoin ([PersonJob]) contemple la scène, ébahi.</li>
+    <li>desc_sentence->Un témoin ([PersonJob]) contemple la scène, l'air effrayé.</li>
+    <li>desc_sentence->Un témoin ([PersonJob]) contemple la scène, l'air avide.</li>
   </QE_Vatgrown.rulePack.rulesStrings>
 </LanguageData>
